@@ -99,7 +99,7 @@ function Certificates({ items, lang }: { items: Certificate[]; lang: Lang }) {
         const expired = !!c.expiresOn && c.expiresOn < thisMonth;
         return (
           <li key={c.id}>
-            <div className="aspect-[1.414] overflow-hidden rounded-2xl border border-rule bg-paper-sunk">
+            <div className="paper aspect-[1.414] overflow-hidden rounded-2xl border border-rule bg-paper-sunk">
               {image ? (
                 <a href={image} target="_blank" rel="noopener" aria-label={`${d.explore.view}: ${c.title}`} className="block size-full">
                   {/* eslint-disable-next-line @next/next/no-img-element -- served from /media */}

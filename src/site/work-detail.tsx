@@ -107,7 +107,7 @@ export async function WorkDetailPage({ lang, params }: { lang: Lang; params: Par
           <ul className="mt-14 grid gap-6 sm:grid-cols-2">
             {v.gallery.map((url, i) => (
               <li key={url}>
-                <a href={url} target="_blank" rel="noopener" aria-label={`${d.work.openImage} ${i + 1}`} className="block overflow-hidden rounded-2xl border border-rule">
+                <a href={url} target="_blank" rel="noopener" aria-label={`${d.work.openImage} ${i + 1}`} className="paper block overflow-hidden rounded-2xl border border-rule">
                   {/* eslint-disable-next-line @next/next/no-img-element -- served from /media */}
                   <img src={url} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
                 </a>

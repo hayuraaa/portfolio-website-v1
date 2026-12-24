@@ -10,6 +10,8 @@ git pull --ff-only
 # Always npm (package-lock.json); aaPanel may leave pnpm/yarn files behind.
 rm -rf .pnpm-store pnpm-lock.yaml pnpm-workspace.yaml yarn.lock
 npm ci --no-audit --no-fund
+# Leftovers of `next dev` point at pages that may have moved and fail the type check.
+rm -rf .next/dev
 npm run build
 
 # aaPanel runs Node projects as the "www" user; it must own the data folder.

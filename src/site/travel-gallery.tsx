@@ -41,7 +41,7 @@ export function TravelGallery({ photos, labels }: { photos: Photo[]; labels: Lab
       <ul className="photo-rows">
         {photos.map((p, i) => (
           <li key={p.id} style={{ "--ratio": p.ratio } as CSSProperties}>
-            <button type="button" onClick={() => setOpen(i)} aria-label={p.title} className="group block size-full cursor-pointer overflow-hidden rounded-xl bg-paper-sunk">
+            <button type="button" onClick={() => setOpen(i)} aria-label={p.title} className="paper group block size-full cursor-pointer overflow-hidden rounded-xl bg-paper-sunk">
               {/* eslint-disable-next-line @next/next/no-img-element -- served from /media */}
               <img
                 src={p.src}
@@ -64,14 +64,16 @@ export function TravelGallery({ photos, labels }: { photos: Photo[]; labels: Lab
         className="photo-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-fit max-w-[min(72rem,calc(100vw-1.5rem))] overflow-auto rounded-3xl bg-paper-raised text-ink"
       >
         {photo && (
-          <div className={photo.ratio < 1.15 ? "md:grid md:grid-cols-[auto_21rem]" : "lg:grid lg:grid-cols-[minmax(0,1fr)_21rem]"}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- served from /media */}
-            <img
-              key={photo.id}
-              src={photo.src}
-              alt={photo.title}
-              className={`mx-auto block max-w-full bg-paper-sunk object-contain ${photo.ratio < 1.15 ? "max-h-[62dvh] md:max-h-[calc(100dvh-1.5rem)]" : "max-h-[62dvh] lg:max-h-[calc(100dvh-1.5rem)]"}`}
-            />
+          <div className={`grain ${photo.ratio < 1.15 ? "md:grid md:grid-cols-[auto_21rem]" : "lg:grid lg:grid-cols-[minmax(0,1fr)_21rem]"}`}>
+            <div className="paper mx-auto w-fit">
+              {/* eslint-disable-next-line @next/next/no-img-element -- served from /media */}
+              <img
+                key={photo.id}
+                src={photo.src}
+                alt={photo.title}
+                className={`block max-w-full bg-paper-sunk object-contain ${photo.ratio < 1.15 ? "max-h-[62dvh] md:max-h-[calc(100dvh-1.5rem)]" : "max-h-[62dvh] lg:max-h-[calc(100dvh-1.5rem)]"}`}
+              />
+            </div>
             <div className="flex flex-col gap-6 p-6 sm:p-8">
               <div aria-live="polite">
                 <h3 className="text-3xl leading-tight">{photo.title}</h3>

@@ -50,7 +50,7 @@ async function Intro({ lang }: { lang: Lang }) {
   const avatar = mediaUrl(profile?.avatar ?? null);
   return (
     <section className="grid gap-x-14 gap-y-10 pt-12 sm:pt-20 md:grid-cols-[minmax(0,22rem)_1fr]">
-      <div className="overflow-hidden rounded-3xl">
+      <div className="paper overflow-hidden rounded-3xl">
         {avatar ? (
           // eslint-disable-next-line @next/next/no-img-element -- served from /media
           <img src={avatar} alt={profile?.name ?? ""} className="aspect-square w-full object-cover md:aspect-[4/5]" />

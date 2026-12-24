@@ -50,8 +50,10 @@ async function Hero({ lang }: { lang: Lang }) {
 
       <div className="text-lg leading-relaxed">
         {avatar && (
-          // eslint-disable-next-line @next/next/no-img-element -- served from /media, sizes unknown
-          <img src={avatar} alt={profile?.name ?? ""} className="mb-6 size-32 rounded-3xl object-cover" />
+          <div className="paper mb-6 size-32 overflow-hidden rounded-3xl">
+            {/* eslint-disable-next-line @next/next/no-img-element -- served from /media, sizes unknown */}
+            <img src={avatar} alt={profile?.name ?? ""} className="size-full object-cover" />
+          </div>
         )}
         <p className="font-semibold">{d.hero.meet}</p>
         <p className="mt-1 text-ink-soft">{d.hero.intro}</p>
@@ -71,7 +73,7 @@ async function Hero({ lang }: { lang: Lang }) {
 
 export function Cover({ src, seed, className = "" }: { src: string | null; seed: string; className?: string }) {
   return (
-    <div className={`overflow-hidden bg-paper-sunk ${className}`}>
+    <div className={`paper overflow-hidden bg-paper-sunk ${className}`}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- served from /media
         <img

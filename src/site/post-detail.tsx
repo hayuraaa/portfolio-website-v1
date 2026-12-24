@@ -57,8 +57,10 @@ export async function PostDetailPage({ lang, params }: { lang: Lang; params: Par
           <time dateTime={post.publishedOn}>{formatDay(post.publishedOn, lang)}</time>, {readingMinutes(post.content)} {d.explore.minutes}
         </p>
         {cover && (
-          // eslint-disable-next-line @next/next/no-img-element -- served from /media
-          <img src={cover} alt="" className="mt-10 w-full rounded-2xl" />
+          <div className="paper mt-10 overflow-hidden rounded-2xl">
+            {/* eslint-disable-next-line @next/next/no-img-element -- served from /media */}
+            <img src={cover} alt="" className="w-full" />
+          </div>
         )}
         {post.excerpt && <p className="mt-10 text-xl leading-relaxed font-medium sm:text-2xl sm:leading-snug">{post.excerpt}</p>}
         <Markdown className="mt-8">{post.content}</Markdown>
