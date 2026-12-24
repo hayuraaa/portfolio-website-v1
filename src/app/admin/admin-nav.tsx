@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import {
   AwardIcon,
   BookIcon,
+  BriefcaseIcon,
   FolderIcon,
   GridIcon,
+  ImageIcon,
   InboxIcon,
   UserIcon,
 } from "@/components/icons";
@@ -18,6 +20,8 @@ const items = [
   { label: "Projects", href: "/admin/projects", Icon: FolderIcon, ready: true },
   { label: "Certificates", href: "/admin/certificates", Icon: AwardIcon, ready: true },
   { label: "Blog", href: "/admin/blog", Icon: BookIcon, ready: true },
+  { label: "Travel", href: "/admin/travel", Icon: ImageIcon, ready: true },
+  { label: "Pengalaman & Pendidikan", href: "/admin/experiences", Icon: BriefcaseIcon, ready: true },
   { label: "Pesan masuk", href: "/admin/messages", Icon: InboxIcon, ready: true },
 ];
 

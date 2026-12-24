@@ -15,6 +15,9 @@ export const profiles = sqliteTable("profiles", {
   name: text("name").notNull(),
   title: text("title").notNull(),
   description: text("description"),
+  // *Id columns hold the Indonesian version; empty falls back to the main text.
+  titleId: text("title_id"),
+  descriptionId: text("description_id"),
   email: text("email"),
   phone: text("phone"),
   location: text("location"),
@@ -70,6 +73,10 @@ export const projects = sqliteTable(
     summary: text("summary").notNull(),
     /** Longer write-up for the detail view; paragraphs separated by newlines. */
     details: text("details"),
+    // Indonesian versions; empty falls back to the main text.
+    titleId: text("title_id"),
+    summaryId: text("summary_id"),
+    detailsId: text("details_id"),
     technologies: text("technologies", { mode: "json" }).$type<string[]>().notNull().default(sql`'[]'`),
     // Paths relative to storage/uploads.
     coverImage: text("cover_image"),
@@ -157,3 +164,51 @@ export const messages = sqliteTable(
 );
 
 export type Message = typeof messages.$inferSelect;
+
+/** Jobs and education, shown on /about. */
+export const experiences = sqliteTable("experiences", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  /** One of EXPERIENCE_KINDS. */
+  kind: text("kind").notNull(),
+  role: text("role").notNull(),
+  roleId: text("role_id"),
+  organization: text("organization").notNull(),
+  url: text("url"),
+  description: text("description"),
+  descriptionId: text("description_id"),
+  /** "YYYY-MM"; endOn empty means ongoing. */
+  startOn: text("start_on").notNull(),
+  endOn: text("end_on"),
+  isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export type Experience = typeof experiences.$inferSelect;
+
+/** Travel photos, shown on /explore. */
+export const moments = sqliteTable(
+  "moments",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    title: text("title").notNull(),
+    titleId: text("title_id"),
+    caption: text("caption"),
+    captionId: text("caption_id"),
+    /** "Lake Toba, Indonesia" */
+    place: text("place"),
+    url: text("url"),
+    // Path relative to storage/uploads.
+    image: text("image").notNull(),
+    width: integer("width"),
+    height: integer("height"),
+    /** "YYYY-MM" */
+    takenOn: text("taken_on"),
+    isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("moments_listing_idx").on(t.isPublished, t.takenOn)],
+);
+
+export type Moment = typeof moments.$inferSelect;

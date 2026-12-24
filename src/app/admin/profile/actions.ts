@@ -25,7 +25,9 @@ const optionalUrl = z
 const ProfileSchema = z.object({
   name: z.string().trim().min(1, "Nama wajib diisi.").max(255),
   title: z.string().trim().min(1, "Jabatan wajib diisi.").max(255),
+  titleId: optionalText(255),
   description: optionalText(5000),
+  descriptionId: optionalText(5000),
   email: z
     .string()
     .trim()
@@ -55,7 +57,9 @@ export type ProfileState =
 const TEXT_FIELDS = [
   "name",
   "title",
+  "titleId",
   "description",
+  "descriptionId",
   "email",
   "phone",
   "location",

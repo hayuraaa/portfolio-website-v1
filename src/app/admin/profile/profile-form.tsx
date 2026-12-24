@@ -46,13 +46,16 @@ export function ProfileForm({ initial }: { initial: ProfileFormData }) {
       }}
       className="pb-28"
     >
-      <Section title="Identitas" note="Tampil di bagian atas halaman utama.">
+      <Section title="Identitas" note="Tampil di halaman Work dan About.">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Nama" error={errors.name}>
             <input name="name" defaultValue={initial.name} required className="field" />
           </Field>
-          <Field label="Jabatan" hint="Diketik ulang di bawah nama." error={errors.title}>
+          <Field label="Jabatan" hint="Tampil di halaman About." error={errors.title}>
             <input name="title" defaultValue={initial.title} required className="field" />
+          </Field>
+          <Field label="Jabatan (Indonesia)" hint="Opsional. Kosong berarti memakai yang utama." error={errors.titleId}>
+            <input name="titleId" defaultValue={initial.titleId} className="field" />
           </Field>
           <Field label="Lokasi" error={errors.location}>
             <input name="location" defaultValue={initial.location} className="field" />
@@ -79,9 +82,12 @@ export function ProfileForm({ initial }: { initial: ProfileFormData }) {
         </label>
       </Section>
 
-      <Section title="Tentang" note="Tampil di kartu halaman utama.">
+      <Section title="Tentang" note="Tampil di halaman About.">
         <Field label="Deskripsi" error={errors.description}>
           <textarea name="description" rows={5} defaultValue={initial.description} className="field resize-y" />
+        </Field>
+        <Field label="Deskripsi (Indonesia)" hint="Opsional. Kosong berarti memakai yang utama." error={errors.descriptionId}>
+          <textarea name="descriptionId" rows={5} defaultValue={initial.descriptionId} className="field resize-y" />
         </Field>
       </Section>
 
@@ -135,7 +141,7 @@ export function ProfileForm({ initial }: { initial: ProfileFormData }) {
               </label>
             </div>
           ) : (
-            <p className="text-sm text-ink-faint">Belum ada CV. Tombol Download CV di situs akan nonaktif.</p>
+            <p className="text-sm text-ink-faint">Belum ada CV. Menu Resume sementara membuka halaman About.</p>
           )}
         </div>
       </Section>

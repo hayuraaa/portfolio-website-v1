@@ -32,6 +32,12 @@ export const UPLOAD_KINDS = {
     types: { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" },
     label: "JPG, PNG, atau WebP, maks 3 MB",
   },
+  momentImage: {
+    dir: "moments",
+    maxBytes: 5 * 1024 * 1024,
+    types: { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" },
+    label: "JPG, PNG, atau WebP, maks 5 MB",
+  },
   cv: {
     dir: "cv",
     maxBytes: 5 * 1024 * 1024,

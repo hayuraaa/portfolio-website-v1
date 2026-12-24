@@ -69,7 +69,7 @@ export function ProjectForm({ initial }: { initial: ProjectFormData }) {
               ))}
             </select>
           </Field>
-          <Field label="Slug" hint="Untuk link /projects#slug. Kosongkan agar dibuat dari judul." error={errors.slug}>
+          <Field label="Slug" hint="Untuk link /work/slug. Kosongkan agar dibuat dari judul." error={errors.slug}>
             <input name="slug" defaultValue={v.slug} className="field font-mono text-sm" />
           </Field>
         </div>
@@ -78,6 +78,18 @@ export function ProjectForm({ initial }: { initial: ProjectFormData }) {
         </Field>
         <Field label="Detail" hint="Opsional. Pisahkan paragraf dengan baris baru." error={errors.details}>
           <textarea name="details" rows={7} defaultValue={v.details} className="field resize-y" />
+        </Field>
+      </Section>
+
+      <Section title="Versi Indonesia" note="Tampil di /id. Yang kosong memakai teks utama.">
+        <Field label="Judul" error={errors.titleId}>
+          <input name="titleId" defaultValue={v.titleId} className="field" />
+        </Field>
+        <Field label="Ringkasan" error={errors.summaryId}>
+          <textarea name="summaryId" rows={3} defaultValue={v.summaryId} className="field resize-y" />
+        </Field>
+        <Field label="Detail" error={errors.detailsId}>
+          <textarea name="detailsId" rows={7} defaultValue={v.detailsId} className="field resize-y" />
         </Field>
       </Section>
 
@@ -190,7 +202,7 @@ export function ProjectForm({ initial }: { initial: ProjectFormData }) {
             <input name="isFeatured" type="checkbox" defaultChecked={initial.isFeatured} className="mt-0.5 size-4" />
             <span>
               <span className="block text-sm font-medium">Tandai unggulan</span>
-              <span className="block text-xs text-ink-faint">Dapat label “Featured” di kartu.</span>
+              <span className="block text-xs text-ink-faint">Tampil besar di halaman Work. Hanya 4 pertama menurut urutan.</span>
             </span>
           </label>
         </div>

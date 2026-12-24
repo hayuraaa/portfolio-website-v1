@@ -20,7 +20,9 @@ export default async function ProfilePage() {
         initial={{
           name: p?.name ?? "",
           title: p?.title ?? "",
+          titleId: p?.titleId ?? "",
           description: p?.description ?? "",
+          descriptionId: p?.descriptionId ?? "",
           email: p?.email ?? "",
           phone: p?.phone ?? "",
           location: p?.location ?? "",

@@ -27,6 +27,9 @@ const ProjectSchema = z.object({
   category: z.enum(PROJECT_CATEGORIES, { error: "Pilih salah satu kategori." }),
   summary: z.string().trim().min(1, "Ringkasan wajib diisi.").max(600, "Maksimal 600 karakter."),
   details: z.string().max(10000, "Maksimal 10.000 karakter.").transform(blankToNull),
+  titleId: z.string().max(200, "Maksimal 200 karakter.").transform(blankToNull),
+  summaryId: z.string().max(600, "Maksimal 600 karakter.").transform(blankToNull),
+  detailsId: z.string().max(10000, "Maksimal 10.000 karakter.").transform(blankToNull),
   technologies: z
     .string()
     .transform((v) => [...new Set(v.split(/[,\n]/).map((t) => t.trim()).filter(Boolean))])
@@ -58,6 +61,9 @@ const TEXT_FIELDS = [
   "category",
   "summary",
   "details",
+  "titleId",
+  "summaryId",
+  "detailsId",
   "technologies",
   "demoUrl",
   "repoUrl",

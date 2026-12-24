@@ -46,6 +46,10 @@ Setelah selesai, klik **Restart** pada project di aaPanel. Data di `storage/` ti
 
 Build butuh ±1–1,5 GB RAM; server ini punya swap tambahan 2 GB di `/swapfile` untuk itu.
 
+Sebelum memasang desain baru (branch `v3-redesign`), jalankan backup di bawah dulu: saat pertama start,
+migrasi menambah tabel Travel dan Pengalaman dan mengisi teks Indonesia untuk proyek yang sudah ada.
+Website lama tetap ada di `/v2`.
+
 ## Backup
 
 ```sh

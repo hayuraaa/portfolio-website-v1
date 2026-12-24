@@ -162,3 +162,18 @@ export const XIcon = (p: IconProps) => (
     <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z" />
   </Fill>
 );
+
+export const ImageIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+    <circle cx="8.5" cy="9.5" r="1.5" />
+    <path d="m4 17 5-4.5 3.5 3L16 12l4.5 4" />
+  </Stroke>
+);
+
+export const BriefcaseIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3.5" y="7.5" width="17" height="12" rx="2" />
+    <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17" />
+  </Stroke>
+);

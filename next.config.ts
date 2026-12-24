@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
     // Room for a project save with a cover and several gallery images (3 MB each).
     serverActions: { bodySizeLimit: "25mb" },
   },
+  // Addresses from the previous site (now under /v2). /blog/<slug> is unchanged.
+  // Browsers carry #hashes over, so /projects#slug still lands on that project.
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/", permanent: false },
+      { source: "/certificates", destination: "/explore#certificates", permanent: false },
+      { source: "/blog", destination: "/explore#blog", permanent: false },
+      { source: "/id/blog", destination: "/id/explore#blog", permanent: false },
+      { source: "/contact", destination: "/about#contact", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

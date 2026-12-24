@@ -20,6 +20,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "https://harisyr.my.id"),
   title: {
     default: "Haris Yunanda",
     template: "%s · Haris Yunanda",
